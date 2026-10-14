@@ -10,8 +10,9 @@ export default async function MapPage() {
       <div>
         <h1 className="text-2xl font-bold">Ghana hospital capacity map</h1>
         <p className="text-sm text-slate-600">
-          Live bed availability across {new Set(hospitals.map((h) => h.region)).size} regions. Pin
-          colour reflects emergency capacity. Filter and click a pin for full detail.
+          A demo across {new Set(hospitals.map((h) => h.region)).size} regions, on sample data, not
+          current hospital availability. Pin colour reflects emergency capacity. Filter and click a
+          pin for full detail.
         </p>
       </div>
       <MapView hospitals={hospitals} />

@@ -16,7 +16,10 @@ export default async function FindBedsPage() {
           using the contact number on the pin.
         </p>
       </div>
-      <h1 className="text-2xl font-bold">Find available beds</h1>
+      <h1 className="text-2xl font-bold">Bed search (demo)</h1>
+      <p className="-mt-2 text-sm text-slate-600">
+        A demo on sample data, not current hospital availability. It shows how the search would work.
+      </p>
       <MapView hospitals={hospitals} />
     </div>
   );

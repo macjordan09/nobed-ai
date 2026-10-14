@@ -1,24 +1,42 @@
 "use client";
 
+import { useRef, useState } from "react";
 import { MapContainer, TileLayer, Marker, Popup, Polyline, CircleMarker } from "react-leaflet";
 import L from "leaflet";
 import { HOSPITALS, STATUS_META, type OperationalHospital } from "@/lib/operational";
 
-// Real OpenStreetMap-backed map for the landing page. Tiles: CARTO basemaps
-// (OSM data), free and key-less, consistent with the zero-paid-account rule,
-// with the dark "command-centre" theme to match the hero. Pins are custom
-// status markers; the hero adds a route to the nearest available ICU.
+// OpenStreetMap-backed map for the landing page.
+//
+// Tiles: the standard OSM tile server (key-less), chosen to keep the MVP demo
+// on zero paid accounts. We moved off CARTO's basemaps because CARTO now
+// requires an API key for use outside its own platform and watermarks keyless
+// requests with "API KEY REQUIRED"; it was not retired. The dark
+// "command-centre" look is produced with a CSS filter on the OSM tiles instead
+// (see .nobed-tiles-dark in globals.css).
+//
+// NOTE: the OSM Foundation tile policy allows normal interactive browser viewing
+// (current-viewport tiles, HTTPS, browser UA/Referer, cache honoured) — which is
+// what this demo does, so it complies. It does NOT allow heavy use (e.g. an app
+// distributed on these tiles) and offers no SLA, so a higher-traffic deployment
+// should move to a self-hosted or keyed provider. See docs/MAP-TILES.md. Capacity
+// is never map-only: it is listed as cards and on the dashboard, and the map
+// shows a readable fallback if tiles fail to load.
+
+const OSM_ATTRIBUTION =
+  '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 
 const TILES = {
   dark: {
-    url: "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
-    attribution:
-      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+    url: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+    subdomains: "abc",
+    className: "nobed-tiles-dark",
+    attribution: OSM_ATTRIBUTION,
   },
   light: {
-    url: "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
-    attribution:
-      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+    url: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+    subdomains: "abc",
+    className: "nobed-tiles-light",
+    attribution: OSM_ATTRIBUTION,
   },
 };
 
@@ -62,6 +80,12 @@ export default function LiveCapacityMap({
   const tiles = TILES[theme];
   const ridge = hospitals.find((h) => h.id === "ridge");
 
+  // Readable fallback if the basemap tiles fail (OSM has no SLA and can block
+  // or go down). A few stray edge-tile errors are normal, so only surface the
+  // notice after several failures; the status pins still render on the backdrop.
+  const [tilesDown, setTilesDown] = useState(false);
+  const tileErrors = useRef(0);
+
   // Frame the markers (plus the incident when a route is shown) with padding.
   const pts: [number, number][] = hospitals.map((h) => [h.lat, h.lng]);
   if (showRoute) pts.push(INCIDENT);
@@ -73,21 +97,39 @@ export default function LiveCapacityMap({
   ];
 
   return (
-    <MapContainer
-      bounds={bounds}
-      boundsOptions={{ padding: [12, 12] }}
-      className={className}
-      style={{ height: "100%", width: "100%", background: theme === "dark" ? "#0b1220" : "#e2e8f0" }}
-      zoomControl={interactive}
-      scrollWheelZoom={false}
-      dragging={interactive}
-      doubleClickZoom={interactive}
-      touchZoom={interactive}
-      boxZoom={interactive}
-      keyboard={interactive}
-      attributionControl={false}
-    >
-      <TileLayer url={tiles.url} attribution={tiles.attribution} subdomains="abcd" />
+    <div className={`relative ${className}`}>
+      <MapContainer
+        bounds={bounds}
+        boundsOptions={{ padding: [12, 12] }}
+        className="h-full w-full"
+        style={{ height: "100%", width: "100%", background: theme === "dark" ? "#0b1220" : "#e2e8f0" }}
+        zoomControl={interactive}
+        scrollWheelZoom={false}
+        dragging={interactive}
+        doubleClickZoom={interactive}
+        touchZoom={interactive}
+        boxZoom={interactive}
+        keyboard={interactive}
+        attributionControl={false}
+      >
+        <TileLayer
+          url={tiles.url}
+          attribution={tiles.attribution}
+          subdomains={tiles.subdomains}
+          className={tiles.className}
+          eventHandlers={{
+            tileerror: () => {
+              tileErrors.current += 1;
+              // Note: Leaflet's `load` fires even when tiles error, so we reset
+              // on a successful `tileload` instead, never on `load`.
+              if (tileErrors.current >= 4 && !tilesDown) setTilesDown(true);
+            },
+            tileload: () => {
+              tileErrors.current = 0;
+              if (tilesDown) setTilesDown(false);
+            },
+          }}
+        />
 
       {showRoute && ridge && (
         <>
@@ -134,6 +176,14 @@ export default function LiveCapacityMap({
           </Popup>
         </Marker>
       ))}
-    </MapContainer>
+      </MapContainer>
+
+      {tilesDown && (
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[500] bg-slate-900/85 px-3 py-2 text-center text-[11px] font-medium text-white backdrop-blur-sm">
+          Basemap couldn&apos;t load. Facility positions are still shown; full
+          capacity details are listed below the map.
+        </div>
+      )}
+    </div>
   );
 }

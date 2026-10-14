@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-// Always-visible emergency action on mobile: call 112, or find a bed.
+// Always-visible emergency action on mobile: call 112, or open the demo.
 // Hidden on md+ where the header CTA is already in reach.
 export function StickyEmergencyBar() {
   return (
@@ -16,10 +16,10 @@ export function StickyEmergencyBar() {
           Call 112
         </a>
         <Link
-          href="/find-beds"
+          href="/capacity"
           className="flex flex-1 items-center justify-center rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-bold text-brand-ink"
         >
-          Find a Bed
+          Explore demo
         </Link>
       </div>
     </div>

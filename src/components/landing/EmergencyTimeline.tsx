@@ -40,14 +40,14 @@ export function EmergencyTimeline() {
       <div className="rounded-2xl border border-emerald-100 bg-emerald-50/40 p-5 shadow-sm">
         <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-emerald-700">
           <span className="inline-block h-2 w-2 rounded-full bg-emerald-500" />
-          The same night, with noBed.ai
+          The goal, with noBed.ai
         </div>
         <ol className="mt-4 space-y-3">
           {[
-            "Nearest facility with a free, functional ICU bed found, instantly.",
-            "Bed confirmed and held at the receiving hospital.",
-            "Ambulance routed with live turn-by-turn guidance.",
-            "Referral tracked end-to-end until the patient arrives.",
+            "See the nearest facility with a free, functional ICU bed in one search, not ten phone calls.",
+            "Share the need with the receiving facility before setting off.",
+            "Follow the transfer instead of losing it between hospitals.",
+            "Spend the night on the patient, not on the phone.",
           ].map((t, i) => (
             <li key={t} className="flex gap-3">
               <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-[11px] font-bold text-white">
@@ -58,7 +58,7 @@ export function EmergencyTimeline() {
           ))}
         </ol>
         <p className="mt-3 text-sm font-semibold text-emerald-800">
-          One search. Minutes, not hours.
+          What NoBed.ai is built to make possible.
         </p>
       </div>
     </div>

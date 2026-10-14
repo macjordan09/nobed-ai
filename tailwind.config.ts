@@ -29,7 +29,15 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ["system-ui", "Segoe UI", "Roboto", "Helvetica", "Arial", "sans-serif"],
+        sans: ["var(--font-sans)", "system-ui", "Segoe UI", "Roboto", "Helvetica", "Arial", "sans-serif"],
+      },
+      letterSpacing: {
+        tightest: "-0.03em",
+      },
+      boxShadow: {
+        // Shadows tinted to the ink hue, never pure black (design-skill rule).
+        card: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.12)",
+        lift: "0 18px 40px -18px rgba(15,23,42,0.28)",
       },
     },
   },

@@ -161,7 +161,7 @@ export default function HospitalCapacityDetail({ params }: { params: { id: strin
         </h2>
         <p className="mt-2 text-lg font-semibold leading-snug">{h.referralGuidance}</p>
         <p className="mt-3 text-xs text-white/50">
-          Guidance is generated from live operational capacity, not bed counts alone. In a
+          Guidance is generated from operational capacity (sample data), not bed counts alone. In a
           life-threatening emergency, call 112 (National Ambulance Service).
         </p>
       </section>

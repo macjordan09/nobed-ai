@@ -1,54 +1,70 @@
-import Link from "next/link";
 import type { Metadata } from "next";
 import { HOSPITALS } from "@/lib/operational";
-import { LiveMap } from "@/components/landing/LiveMap";
 import { HeroLive } from "@/components/landing/HeroLive";
-import { HospitalCapacityCard } from "@/components/landing/HospitalCapacityCard";
 import { EmergencyTimeline } from "@/components/landing/EmergencyTimeline";
-import { SMSMockup } from "@/components/landing/SMSMockup";
-import { AudienceCard, type Audience } from "@/components/landing/AudienceCard";
-import { TrustSafetyCard, type TrustItem } from "@/components/landing/TrustSafetyCard";
 import { CTASection } from "@/components/landing/CTASection";
 import { StickyEmergencyBar } from "@/components/landing/StickyEmergencyBar";
+import { Reveal } from "@/components/landing/Reveal";
+import { ProductTour } from "@/components/landing/ProductTour";
+import { FacilityExplorer } from "@/components/landing/FacilityExplorer";
 
 export const metadata: Metadata = {
-  title: "NoBed.ai · Real-time hospital operational capacity for Ghana",
+  title: "NoBed.ai · Hospital operational-capacity prototype for Ghana (demo)",
   description:
-    "No one should die looking for a hospital bed. NoBed.ai shows which facilities across Ghana can actually receive emergency patients right now: beds, ICU, oxygen, staff, imaging and theatre. Web and SMS.",
+    "A working demo of a shared view of hospital operational capacity in Ghana — beds, ICU, oxygen, staff, imaging and theatre — built to help end No Bed Syndrome. An MVP running on sample data, not a live service.",
 };
 
+// How the full system is designed to work. Steps 1–3 are exercised in the demo
+// on sample data; step 4 (referral confirmation + tracking) is planned, not built.
 const HOW = [
-  { n: 1, title: "Hospitals update capacity", text: "Charge nurses and admins report beds, ICU, oxygen, staffing, imaging and theatre, from a dashboard or by SMS." },
-  { n: 2, title: "The system verifies & calculates", text: "Functional capacity is computed, freshness is tracked, and each facility gets an honest status, never a false green." },
-  { n: 3, title: "Families & ambulance teams search", text: "Search by location and the care actually needed, whether trauma, ICU or obstetrics, not just an empty mattress." },
-  { n: 4, title: "Referrals are confirmed & tracked", text: "The receiving hospital confirms and holds a bed; the transfer is routed and tracked until the patient arrives." },
+  { n: 1, title: "Facilities report capacity", text: "Charge nurses or admins update beds, ICU, oxygen, staffing, imaging and theatre, from a dashboard or by SMS." },
+  { n: 2, title: "Capacity is computed and dated", text: "Reports become a functional-capacity status, and how recently each was updated is shown, so you can judge how much to trust a number." },
+  { n: 3, title: "People search by the care needed", text: "Search by location and the care actually needed, such as trauma, ICU or obstetrics, not just an empty bed. Reported capacity is still not a promise a facility will accept a given patient." },
+  { n: 4, title: "Referrals, in the staff portals", text: "Behind sign-in, a referral can be created, a bed reserved at the destination, and each step logged, all on sample data. Live ambulance routing is not built yet." },
 ];
 
-const AUDIENCES: Audience[] = [
-  { icon: "family", title: "Families", benefit: "Know which hospital can actually take your patient before you leave the house, on any phone." },
-  { icon: "ambulance", title: "Ambulance teams", benefit: "Route to a facility with real, functional capacity the first time, with no dead-end transfers." },
-  { icon: "hospital", title: "Hospitals", benefit: "Broadcast true capacity, stop receiving referrals you can't take, and decongest the emergency ward." },
-  { icon: "ministry", title: "Ministry of Health / GHS", benefit: "See national pressure live, and find where ICU and functional capacity is missing." },
-  { icon: "region", title: "Regional health directors", benefit: "Track facilities in your region, spot stale reporting, and coordinate referrals across districts." },
+// Three trust principles, written for visitors. Icons are restrained line
+// glyphs (no shields or seals); each principle is one clear idea.
+const TRUST_PRINCIPLES = [
+  {
+    title: "Understand the data",
+    body: "Every figure here is sample data. Each facility shows who would report it and how recently it was updated, so you can judge how much to trust a number at a glance.",
+    icon: (
+      <>
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 11v5" />
+        <path d="M12 7.6h.01" />
+      </>
+    ),
+  },
+  {
+    title: "Confirm before transfer",
+    body: "Reported capacity is not a guarantee of acceptance. A hospital can look open and still be unable to take a specific case, so always confirm with the receiving facility before moving a patient.",
+    icon: (
+      <>
+        <path d="M4 7h11l-3-3M20 17H9l3 3" />
+        <path d="M4 7l3 3M20 17l-3-3" />
+      </>
+    ),
+  },
+  {
+    title: "Protect information",
+    body: "Capacity updates are accepted only from a signed-in facility account, every change is written to an audit log, and referrals are keyed to a reference code the system generates, not a patient's name.",
+    icon: (
+      <>
+        <rect x="5" y="11" width="14" height="9" rx="2" />
+        <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+      </>
+    ),
+  },
 ];
 
-const TRUST: TrustItem[] = [
-  { title: "Demo data, clearly labelled", detail: "Capacity figures here are seeded demonstration data, never presented as live hospital status." },
-  { title: "No full medical records", detail: "The platform stores operational capacity, not patient medical records." },
-  { title: "Anonymised referrals", detail: "Referrals use anonymised patient references only, with no identifiable patient data." },
-  { title: "Role-based access", detail: "Eight roles, ten permissions. Capacity edits are gated to verified facility staff." },
-  { title: "Audit logs", detail: "Every capacity change, referral and login is recorded with actor and timestamp." },
-  { title: "Ghana Data Protection Act", detail: "Designed to align with the Ghana Data Protection Act, 2012." },
-  { title: "Verified & freshness states", detail: "Verified, self-reported and stale states make the trustworthiness of every number visible." },
-  { title: "Always call 112 first", detail: "In a life-threatening emergency, call 112. NoBed.ai guides where to go. It is not dispatch." },
-];
-
-// Real screenshots of the live demo, not illustrations.
+// Real screens of the prototype, running on sample data.
 const MODULES = [
-  { title: "Live Capacity Dashboard", text: "Operational status for every facility: beds, ICU, oxygen, staff, imaging, theatre.", href: "/capacity", img: "/showcase/capacity.png" },
-  { title: "Ghana Hospital Map", text: "Colour-coded pins by real, functional capacity across all regions.", href: "/map", img: "/showcase/map.png" },
-  { title: "SMS Short Code Access", text: "Text a short code for the nearest facilities. Works with no internet.", href: "/sms", img: "/showcase/sms.png" },
-  { title: "Referral Guidance & Tracking", text: "Resource breakdown, service-specific acceptance, and referral guidance per facility.", href: "/capacity/korle-bu", img: "/showcase/capacity-detail.png" },
+  { title: "Capacity dashboard", text: "Operational status for every facility: beds, ICU, oxygen, staff, imaging, theatre.", href: "/capacity", img: "/showcase/capacity.png" },
+  { title: "Ghana hospital map", text: "Facilities across the regions, coloured by functional-capacity status.", href: "/map", img: "/showcase/map.png" },
+  { title: "SMS lookup (simulator)", text: "A text-message lookup for the nearest facilities, for feature phones. Shown in a simulator, with no live shortcode yet.", href: "/sms", img: "/showcase/sms.png" },
+  { title: "Referral guidance", text: "Per-facility resource breakdown and service-specific acceptance, so you can see what a hospital can take.", href: "/capacity/korle-bu", img: "/showcase/capacity-detail.png" },
 ];
 
 export default function HomePage() {
@@ -63,7 +79,7 @@ export default function HomePage() {
           eyebrow="The crisis"
           eyebrowTone="red"
           title="The beds may exist. The visibility does not."
-          sub="No Bed Syndrome is rarely a pure shortage. It is a coordination failure. No one can see, in the moment, which hospital can actually take the patient."
+          sub="No Bed Syndrome is rarely a pure shortage. A bed only counts if the hospital can actually use it, with the oxygen, ICU, blood and staff to match. No one can see, in the moment, which facility can take the patient."
         />
         <div className="mt-8">
           <EmergencyTimeline />
@@ -72,16 +88,25 @@ export default function HomePage() {
 
       {/* ───────────── 3 · HOW IT WORKS ───────────── */}
       <Section id="how-it-works" tint>
-        <SectionHead eyebrow="How it works" title="From capacity report to confirmed bed." />
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {HOW.map((s) => (
-            <div key={s.n} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-green/10 text-sm font-black text-brand-green">
-                {s.n}
+        <SectionHead
+          eyebrow="How it works"
+          title="How it's meant to work."
+          sub="Steps 1–3 are in the public demo on sample data. Step 4 lives in the staff portals behind sign-in. Everything runs on sample data."
+        />
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {HOW.map((s, idx) => (
+            <Reveal key={s.n} delay={idx * 80}>
+              <div className="relative flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-card">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-green/10 text-base font-extrabold text-brand-green">
+                    {s.n}
+                  </span>
+                  <span className="h-px flex-1 bg-gradient-to-r from-slate-200 to-transparent" />
+                </div>
+                <h3 className="mt-4 text-base font-bold tracking-tight text-brand-ink">{s.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{s.text}</p>
               </div>
-              <h3 className="mt-3 text-sm font-bold text-brand-ink">{s.title}</h3>
-              <p className="mt-1.5 text-sm leading-snug text-slate-600">{s.text}</p>
-            </div>
+            </Reveal>
           ))}
         </div>
       </Section>
@@ -90,103 +115,67 @@ export default function HomePage() {
       <Section>
         <SectionHead
           eyebrow="See it working"
-          title="This is the actual product."
-          sub="Real screens from the live demo: the operational dashboard, the Ghana map, SMS access, and per-facility referral guidance."
+          title="The software is real. The data is sample."
+          sub="These are real screens from the prototype, running on sample data. Pick a feature to preview it, or open it in the demo."
         />
-        <div className="mt-8 grid gap-6 sm:grid-cols-2">
-          {MODULES.map((m) => (
-            <Link key={m.title} href={m.href} className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:shadow-md">
-              <div className="aspect-[16/10] overflow-hidden border-b border-slate-100 bg-slate-100">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={m.img}
-                  alt={`${m.title}: screenshot of the live NoBed.ai demo`}
-                  loading="lazy"
-                  className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.02]"
-                />
-              </div>
-              <div className="p-4">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-bold text-brand-ink">{m.title}</h3>
-                  <span className="text-brand-green transition group-hover:translate-x-0.5">→</span>
-                </div>
-                <p className="mt-1 text-sm leading-snug text-slate-600">{m.text}</p>
-              </div>
-            </Link>
-          ))}
-        </div>
+        <Reveal className="mt-12">
+          <ProductTour items={MODULES} />
+        </Reveal>
       </Section>
 
-      {/* ───────────── 5 · WHO IT SERVES ───────────── */}
-      <Section id="for-hospitals" tint>
-        <SectionHead eyebrow="Who it serves" title="One live picture, five frontlines." />
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {AUDIENCES.map((a) => (
-            <AudienceCard key={a.title} a={a} />
-          ))}
-        </div>
-      </Section>
-
-      {/* ───────────── 6 · SMS ACCESS ───────────── */}
-      <Section id="sms">
-        <div className="grid items-center gap-10 lg:grid-cols-2">
-          <div>
-            <SectionHead eyebrow="No internet needed" title="Works even without a smartphone." align="left" />
-            <p className="mt-4 max-w-lg text-base leading-relaxed text-slate-600">
-              The people closest to an emergency often have the least connectivity. Text a short
-              code and get the nearest facilities that can actually receive the patient, on any
-              phone, on any network.
+      {/* ───────────── 5 · TRUST & SAFETY (editorial) ───────────── */}
+      <Section tint>
+        <div className="grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16">
+          {/* Left: heading, intro, emergency guidance */}
+          <Reveal>
+            <SectionHead eyebrow="Trust & safety" title="Built to be trusted with the worst nights." align="left" />
+            <p className="mt-4 max-w-md text-base leading-relaxed text-slate-600">
+              A capacity view is only useful if people can believe it. Here is how to read what you
+              see, and the limits we are honest about.
             </p>
-            <ul className="mt-5 space-y-2 text-sm text-slate-700">
-              {["Nearest facilities ranked by real capacity", "Bed type and service-specific guidance", "Updates accepted only from registered facility numbers"].map((t) => (
-                <li key={t} className="flex items-start gap-2">
-                  <span className="mt-0.5 text-brand-green">✓</span>{t}
+            <div className="mt-6 flex items-start gap-3 rounded-xl border border-red-200 bg-red-50/70 p-4">
+              <svg viewBox="0 0 24 24" className="mt-0.5 h-5 w-5 shrink-0 text-brand-red" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
+              </svg>
+              <p className="text-sm leading-relaxed text-red-800">
+                <strong className="font-bold">In a life-threatening emergency, call 112 first.</strong>{" "}
+                NoBed.ai helps you choose where to go. It is not emergency dispatch.
+              </p>
+            </div>
+          </Reveal>
+
+          {/* Right: three principles, hairline-divided */}
+          <Reveal delay={100}>
+            <ul className="divide-y divide-slate-200">
+              {TRUST_PRINCIPLES.map((p) => (
+                <li key={p.title} className="flex gap-5 py-7 first:pt-0 last:pb-0">
+                  <svg viewBox="0 0 24 24" className="mt-0.5 h-6 w-6 shrink-0 text-brand-green" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    {p.icon}
+                  </svg>
+                  <div>
+                    <h3 className="text-lg font-bold tracking-tight text-brand-ink">{p.title}</h3>
+                    <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-slate-600">{p.body}</p>
+                  </div>
                 </li>
               ))}
             </ul>
-            <Link href="/sms" className="mt-6 inline-flex rounded-xl bg-brand-ink px-5 py-2.5 text-sm font-bold text-white transition hover:bg-slate-800">
-              Try the SMS simulator
-            </Link>
-          </div>
-          <SMSMockup />
+          </Reveal>
         </div>
       </Section>
 
-      {/* ───────────── 7 · TRUST & SAFETY ───────────── */}
-      <Section tint>
-        <SectionHead eyebrow="Trust & safety" title="Built to be trusted with the worst nights." sub="A capacity map is only useful if people can believe it. So we are explicit about data, privacy and limits." />
-        <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {TRUST.map((t) => (
-            <TrustSafetyCard key={t.title} item={t} />
-          ))}
-        </div>
-      </Section>
-
-      {/* ───────────── 8 · PILOT NETWORK ───────────── */}
+      {/* ───────────── 6 · SAMPLE FACILITIES (explorer) ───────────── */}
       <Section id="partners">
-        <SectionHead eyebrow="Pilot network" title="Sample facilities across Ghana." sub="Demonstration examples, not official live partners unless verified." />
-        <div className="mt-8 grid items-start gap-8 lg:grid-cols-[0.8fr_1.2fr]">
-          <div className="rounded-2xl border border-slate-200 bg-slate-900 p-3">
-            <div className="h-[320px] overflow-hidden rounded-lg">
-              <LiveMap theme="dark" interactive className="h-full w-full" />
-            </div>
-            <p className="mt-1.5 text-[10px] text-slate-500">
-              © OpenStreetMap contributors · © CARTO · drag & zoom · pins are demo data
-            </p>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {HOSPITALS.map((h) => (
-              <HospitalCapacityCard key={h.id} h={h} href={`/capacity/${h.id}`} />
-            ))}
-          </div>
-        </div>
-        <p className="mt-4 text-xs text-slate-400">
-          Korle Bu · Komfo Anokye · Greater Accra Regional (Ridge) · Tamale · Cape Coast,
-          shown with seeded demo data to illustrate the platform.
-        </p>
+        <SectionHead
+          eyebrow="Sample facilities across Ghana"
+          title="Explore the hospital capacity demo."
+          sub="Sample profiles of Ghanaian hospitals show how capacity information could support referral decisions. These are not participating partners, and the figures do not show current availability."
+        />
+        <Reveal className="mt-12">
+          <FacilityExplorer facilities={HOSPITALS} />
+        </Reveal>
       </Section>
 
-      {/* ───────────── 9 · FINAL CTA ───────────── */}
+      {/* ───────────── 7 · FINAL CTA ───────────── */}
       <CTASection />
 
       {/* Mobile sticky emergency bar */}
@@ -199,13 +188,13 @@ export default function HomePage() {
 function Section({ children, id, tint }: { children: React.ReactNode; id?: string; tint?: boolean }) {
   if (tint) {
     return (
-      <section id={id} className="full-bleed bg-slate-50">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16">{children}</div>
+      <section id={id} className="full-bleed border-y border-slate-200/70 bg-slate-100/60">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24">{children}</div>
       </section>
     );
   }
   return (
-    <section id={id} className="mx-auto max-w-7xl py-14 sm:py-16">
+    <section id={id} className="mx-auto max-w-7xl py-16 sm:py-24">
       {children}
     </section>
   );
@@ -227,11 +216,12 @@ function SectionHead({
   const center = align === "center";
   return (
     <div className={center ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
-      <span className={`text-xs font-bold uppercase tracking-[0.16em] ${eyebrowTone === "red" ? "text-brand-red" : "text-brand-green"}`}>
+      <span className={`inline-flex items-center gap-2 text-[13px] font-semibold ${eyebrowTone === "red" ? "text-brand-red" : "text-brand-green"}`}>
+        <span className={`h-px w-6 ${eyebrowTone === "red" ? "bg-brand-red/50" : "bg-brand-green/50"}`} />
         {eyebrow}
       </span>
-      <h2 className="mt-2 text-2xl font-black tracking-tight text-brand-ink sm:text-3xl">{title}</h2>
-      {sub && <p className="mt-3 text-base leading-relaxed text-slate-600">{sub}</p>}
+      <h2 className="mt-3 text-[1.75rem] font-extrabold leading-[1.1] tracking-tightest text-brand-ink sm:text-4xl">{title}</h2>
+      {sub && <p className={`mt-4 text-base leading-relaxed text-slate-600 sm:text-lg ${center ? "mx-auto max-w-xl" : "max-w-xl"}`}>{sub}</p>}
     </div>
   );
 }

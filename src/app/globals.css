@@ -7,8 +7,42 @@
 }
 
 body {
-  @apply bg-slate-50 text-slate-900 antialiased;
+  @apply bg-slate-50 text-slate-900 antialiased font-sans;
   overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Consistent, brand-coloured keyboard focus across every interactive element. */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid #0f7a45;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Scroll-reveal: content starts offset + faded and settles when it enters the
+   viewport (toggled by the Reveal client component via IntersectionObserver).
+   Gated behind `.js` (set before paint in layout) so that without JavaScript,
+   or if the bundle fails to load, the content is simply visible, never hidden.
+   Zero dependencies; collapses to static under reduced-motion. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0s);
+  will-change: opacity, transform;
+}
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 /* Break a child out of a centered/padded container to span the full viewport */
@@ -27,6 +61,16 @@ body {
 }
 .leaflet-popup-content {
   margin: 10px 12px;
+}
+
+/* Tile themes. Standard OSM tiles are key-less; the dark "command-centre"
+   look is produced by inverting them. The filter applies only to the tile
+   layer, so status pins, routes and popups keep their true colours. */
+.nobed-tiles-dark {
+  filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.9) saturate(0.6);
+}
+.nobed-tiles-light {
+  filter: grayscale(0.25) brightness(1.02);
 }
 
 /* Reusable status pill */

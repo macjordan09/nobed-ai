@@ -45,8 +45,8 @@ export default function AboutPage() {
               exists to end it.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/capacity" className="rounded-xl bg-brand-red px-6 py-3 text-sm font-bold text-white shadow-lg shadow-brand-red/30 transition hover:bg-red-700">
-                See live capacity
+              <Link href="/capacity" className="rounded-xl bg-brand-green px-6 py-3 text-sm font-bold text-white shadow-lg shadow-brand-green/30 transition hover:bg-green-800">
+                See the capacity demo
               </Link>
               <a href={PAPER} target="_blank" rel="noreferrer" className="rounded-xl border border-white/30 bg-white/10 px-6 py-3 text-sm font-bold text-white backdrop-blur transition hover:bg-white/20">
                 Read the research →
@@ -71,7 +71,7 @@ export default function AboutPage() {
               <p>
                 The beds often exist. The problem is <strong>visibility</strong>. Capacity changes by
                 the minute, it lives in people&apos;s heads and paper logbooks, and there is no
-                shared, real-time picture for the ambulance crew, the referring nurse, or the family
+                shared, up-to-date picture for the ambulance crew, the referring nurse, or the family
                 in the back seat.
               </p>
               <p>
@@ -198,15 +198,15 @@ export default function AboutPage() {
             src="/hospitals/photos/ridge.jpg"
             className="lg:order-1"
             eyebrow="Our response"
-            caption="One live, honest map of where care is actually available."
+            caption="One honest map of where care is available."
           />
           <div className="lg:order-2">
             <Eyebrow tone="green">How NoBed.ai helps</Eyebrow>
-            <H2>Make the invisible visible, in real time.</H2>
+            <H2>Make the invisible visible.</H2>
             <ul className="mt-5 space-y-4">
               <Point title="Operational capacity, one map">
                 Hospitals report beds, ICU, oxygen, staff and imaging; the status recalculates
-                automatically so everyone sees the same truth, and never a false green.
+                automatically so everyone sees the same picture, with how recently each was updated.
               </Point>
               <Point title="Access for everyone, even by SMS">
                 No smartphone? Text{" "}
@@ -224,7 +224,7 @@ export default function AboutPage() {
               beds and teams Ghana already has are never invisible when minutes matter.
             </p>
             <Link href="/capacity" className="mt-6 inline-block rounded-xl bg-brand-green px-5 py-2.5 text-sm font-bold text-white transition hover:bg-green-800">
-              See the live capacity map
+              See the capacity map
             </Link>
           </div>
         </div>
@@ -286,9 +286,9 @@ export default function AboutPage() {
           <div className="rounded-2xl border border-slate-200 bg-white p-5">
             <h3 className="text-lg font-semibold text-brand-ink">Privacy first</h3>
             <p className="mt-2 text-sm text-slate-600">
-              Aligned with the Ghana Data Protection Act, 2012. We never store full medical records,
-              referrals use anonymised references, sensitive data is restricted by role, and every
-              access is logged.
+              Capacity edits are accepted only from signed-in facility accounts and checked on every
+              write, referrals are keyed to a reference code the system generates rather than a
+              patient&apos;s name, and changes, referrals and logins are written to an audit log.
             </p>
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white p-5">

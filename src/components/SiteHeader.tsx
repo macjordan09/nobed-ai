@@ -4,10 +4,9 @@ import type { Session } from "@/lib/auth";
 
 const PUBLIC_LINKS = [
   { href: "/#how-it-works", label: "How it works" },
-  { href: "/capacity", label: "Live Capacity" },
-  { href: "/#sms", label: "SMS Access" },
-  { href: "/#for-hospitals", label: "For Hospitals" },
-  { href: "/#partners", label: "Partners" },
+  { href: "/capacity", label: "Capacity" },
+  { href: "/sms", label: "SMS demo" },
+  { href: "/#partners", label: "Pilot" },
   { href: "/about", label: "About" },
 ];
 
@@ -32,22 +31,22 @@ function portalLink(session: Session | null) {
 export function SiteHeader({ session }: { session: Session | null }) {
   const portal = portalLink(session);
   return (
-    <header className="sticky top-0 z-[1000] border-b border-slate-200 bg-white/95 backdrop-blur">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <header className="sticky top-0 z-[1000] border-b border-slate-200/80 bg-white/80 backdrop-blur-xl">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
         <Link href="/" className="flex items-center gap-2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/brand/nobed-mark.svg" alt="" className="h-8 w-8" />
-          <span className="text-lg font-bold tracking-tight text-brand-ink">
+          <span className="text-lg font-extrabold tracking-tight text-brand-ink">
             NoBed<span className="text-brand-green">.ai</span>
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 md:flex">
+        <nav className="hidden items-center gap-0.5 lg:flex">
           {PUBLIC_LINKS.map((l) => (
             <Link
               key={l.href}
               href={l.href}
-              className="rounded-md px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+              className="rounded-md px-3 py-1.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-brand-ink"
             >
               {l.label}
             </Link>
@@ -55,7 +54,7 @@ export function SiteHeader({ session }: { session: Session | null }) {
           {portal && (
             <Link
               href={portal.href}
-              className="rounded-md px-3 py-1.5 text-sm font-semibold text-ghana-green hover:bg-green-50"
+              className="rounded-md px-3 py-1.5 text-sm font-semibold text-brand-green hover:bg-brand-green/10"
             >
               {portal.label}
             </Link>
@@ -64,10 +63,10 @@ export function SiteHeader({ session }: { session: Session | null }) {
 
         <div className="flex items-center gap-2 sm:gap-3">
           <Link
-            href="/find-beds"
-            className="hidden rounded-lg bg-brand-red px-4 py-1.5 text-sm font-bold text-white shadow-sm transition hover:bg-red-700 sm:inline-flex"
+            href="/#partners"
+            className="hidden rounded-lg bg-brand-green px-4 py-2 text-sm font-bold text-white shadow-sm shadow-brand-green/20 transition hover:bg-green-800 active:translate-y-px sm:inline-flex"
           >
-            Find a Bed
+            Join the pilot
           </Link>
           {session ? (
             <>
