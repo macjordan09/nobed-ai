@@ -39,9 +39,9 @@ export default function HospitalCapacityDetail({ params }: { params: { id: strin
 
       {/* Header */}
       <div className="mt-4 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-        <div className="relative h-44 w-full sm:h-52">
+        <div className="relative h-44 w-full bg-slate-700 sm:h-52">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={h.photo} alt="" className="h-full w-full object-cover" />
+          {h.photo && <img src={h.photo} alt="" className="h-full w-full object-cover" />}
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
           <div className="absolute bottom-4 left-4 right-4 text-white">
             <div className="mb-2">

@@ -29,9 +29,9 @@ export function OperationalCapacityCard({ h }: { h: OperationalHospital }) {
   return (
     <div className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:shadow-md">
       {/* Photo + status */}
-      <div className="relative h-32 w-full">
+      <div className="relative h-32 w-full bg-slate-700">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={h.photo} alt="" className="h-full w-full object-cover" />
+        {h.photo && <img src={h.photo} alt="" className="h-full w-full object-cover" />}
         <div className="absolute inset-0 bg-gradient-to-t from-black/55 to-transparent" />
         <div className="absolute left-3 top-3">
           <OperationalStatusBadge status={h.status} />

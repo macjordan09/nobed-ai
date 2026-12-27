@@ -102,7 +102,7 @@ export function FacilityExplorer({ facilities }: { facilities: OperationalHospit
       <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card">
         <figure className="m-0">
           <div className="relative aspect-[16/7] bg-slate-100">
-            {credit ? (
+            {credit && h.photo ? (
               /* eslint-disable-next-line @next/next/no-img-element */
               <img src={h.photo} alt={`${h.name}`} loading="lazy" className="h-full w-full object-cover" />
             ) : (

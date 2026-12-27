@@ -112,7 +112,7 @@ export interface OperationalHospital {
   region: string;
   district: string;
   facilityType: string;
-  photo: string;
+  photo: string | null; // null: no photo with a verified licence
   lat: number;
   lng: number;
   status: CapacityStatus; // overall operational status
@@ -337,7 +337,7 @@ export const HOSPITALS: OperationalHospital[] = [
     region: "Central",
     district: "Cape Coast Metropolis",
     facilityType: "Teaching Hospital",
-    photo: "/hospitals/photos/cape-coast.jpg",
+    photo: null,
     lat: 5.1131,
     lng: -1.2904,
     status: "offline",

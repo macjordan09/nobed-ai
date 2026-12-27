@@ -87,15 +87,6 @@ export default function AboutPage() {
 
       {/* ───────────── THE CATALYST ───────────── */}
       <section className="full-bleed relative overflow-hidden bg-slate-950 text-white">
-        <div
-          className="absolute inset-0 opacity-40"
-          style={{
-            backgroundImage:
-              "linear-gradient(180deg, rgba(2,6,12,0.85), rgba(2,6,12,0.95)), url('/hospitals/photos/cape-coast.jpg')",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-          }}
-        />
         <div className="relative mx-auto max-w-3xl px-5 py-16 text-center sm:px-8">
           <Eyebrow tone="red">The case that named the crisis</Eyebrow>
           <blockquote className="mt-4 text-2xl font-semibold leading-snug sm:text-3xl">

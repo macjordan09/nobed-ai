@@ -9,7 +9,6 @@ const HOSPITALS = [
   { slug: "kath", title: "Komfo Anokye Teaching Hospital" },
   { slug: "ugmc", title: "University of Ghana Medical Centre" },
   { slug: "ridge", title: "Greater Accra Regional Hospital" },
-  { slug: "cape-coast", title: "Cape Coast Teaching Hospital" },
   { slug: "tamale", title: "Tamale Teaching Hospital" },
 ];
 
