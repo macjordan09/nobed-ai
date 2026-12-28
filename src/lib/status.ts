@@ -20,9 +20,9 @@ export const STATUS_WORD: Record<StatusColour, string> = {
 };
 
 export const STATUS_HEX: Record<StatusColour, string> = {
-  available: "#16A34A", // green
-  limited: "#D97706", // amber-600, distinct hue + darker for AA contrast
-  full: "#DC2626", // red
+  available: "#15803D", // green
+  limited: "#C2410C", // burnt orange, distinct from the amber brand accent
+  full: "#B91C1C", // red
 };
 
 // Redundant, colour-independent cue (shown inside pins / badges).

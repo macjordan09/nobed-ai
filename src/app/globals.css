@@ -20,31 +20,6 @@ body {
   border-radius: 6px;
 }
 
-/* Scroll-reveal: content starts offset + faded and settles when it enters the
-   viewport (toggled by the Reveal client component via IntersectionObserver).
-   Gated behind `.js` (set before paint in layout) so that without JavaScript,
-   or if the bundle fails to load, the content is simply visible, never hidden.
-   Zero dependencies; collapses to static under reduced-motion. */
-.js .reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-  transition-delay: var(--reveal-delay, 0s);
-  will-change: opacity, transform;
-}
-.js .reveal.is-visible {
-  opacity: 1;
-  transform: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  .js .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-}
-
 /* Break a child out of a centered/padded container to span the full viewport */
 .full-bleed {
   width: 100vw;

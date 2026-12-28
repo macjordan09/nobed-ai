@@ -11,7 +11,7 @@ import { ReportButton } from "./ReportButton";
 const HospitalMap = dynamic(() => import("./HospitalMap"), {
   ssr: false,
   loading: () => (
-    <div className="flex h-[70vh] items-center justify-center rounded-xl bg-slate-100 text-slate-400">
+    <div className="flex h-[70vh] items-center justify-center rounded-xl bg-slate-100 text-slate-600">
       Loading map…
     </div>
   ),

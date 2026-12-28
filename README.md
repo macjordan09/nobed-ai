@@ -111,6 +111,14 @@ role to log in instantly, or use the credentials below.
 
 ---
 
+## Checks
+
+- `npm test` checks the ranking rules and the promises the public copy makes.
+- `npm run build` type-checks and builds every page.
+- **Known gap:** no linter is set up. Adding one needs a new dependency, so it is left for later.
+
+---
+
 ## Documentation
 
 **Technical**
@@ -147,6 +155,6 @@ docs/                  # database, API, security, deployment, architecture
 
 ## Author
 
-**Created & developed by [Mac-Jordan Degadjor](mailto:info.nobedai@gmail.com).**
+**Created & developed by Mac-Jordan Degadjor.**
 
 © 2026 Mac-Jordan Degadjor. All rights reserved. See [LICENSE](LICENSE).

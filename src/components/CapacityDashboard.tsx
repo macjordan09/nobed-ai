@@ -70,7 +70,7 @@ export function CapacityDashboard({ hospitals }: { hospitals: OperationalHospita
 
       {/* Service filter */}
       <div className="mt-5 flex flex-wrap items-center gap-2">
-        <span className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+        <span className="text-xs font-semibold uppercase tracking-wide text-slate-600">
           Accepting
         </span>
         {["all", ...SERVICES].map((s) => (

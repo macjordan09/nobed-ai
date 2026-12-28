@@ -70,7 +70,7 @@ export function NightJourney({ className = "" }: { className?: string }) {
           </span>
           {/* building */}
           <div className="relative h-14 w-14 rounded-t-md border border-slate-600/60 bg-slate-800/95 sm:h-16 sm:w-16">
-            <span className="absolute -top-2 left-1/2 flex h-4 w-4 -translate-x-1/2 items-center justify-center rounded-sm bg-slate-700 text-[9px] font-black text-red-400">+</span>
+            <span className="absolute -top-2 left-1/2 flex h-4 w-4 -translate-x-1/2 items-center justify-center rounded-sm bg-slate-700 text-[9px] font-black text-white">+</span>
             <div className="grid grid-cols-3 gap-1 p-1.5 pt-2.5">
               {Array.from({ length: 6 }).map((_, w) => (
                 <span key={w} className="h-1.5 rounded-[1px] bg-amber-100/25" />

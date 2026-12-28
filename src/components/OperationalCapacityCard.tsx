@@ -1,13 +1,15 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   ACCEPTANCE_META,
   CONFIDENCE_META,
-  formatAgo,
+  reportedAt,
   STATUS_META,
   TONE_META,
   type OperationalHospital,
 } from "@/lib/operational";
 import { OperationalStatusBadge } from "@/components/OperationalStatusBadge";
+import { NotAPartner } from "@/components/site/bits";
 
 // Key resources surfaced on the compact card (full list lives on the detail view).
 const KEY_RESOURCES = [
@@ -29,9 +31,8 @@ export function OperationalCapacityCard({ h }: { h: OperationalHospital }) {
   return (
     <div className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:shadow-md">
       {/* Photo + status */}
-      <div className="relative h-32 w-full bg-slate-700">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        {h.photo && <img src={h.photo} alt="" className="h-full w-full object-cover" />}
+      <div className="relative h-32 w-full bg-[#0a3d2e]">
+        {h.photo && <Image src={h.photo} alt="" fill sizes="(min-width: 1280px) 400px, (min-width: 640px) 50vw, 92vw" quality={65} className="object-cover" />}
         <div className="absolute inset-0 bg-gradient-to-t from-black/55 to-transparent" />
         <div className="absolute left-3 top-3">
           <OperationalStatusBadge status={h.status} />
@@ -47,7 +48,7 @@ export function OperationalCapacityCard({ h }: { h: OperationalHospital }) {
       <div className="flex flex-1 flex-col gap-3 p-4">
         {/* Freshness / trust line */}
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-500">
-          <span>Updated {formatAgo(h.trust.updatedMinutesAgo)}</span>
+          <span>Reported {reportedAt(h.trust.updatedMinutesAgo)}</span>
           <span className="text-slate-300">•</span>
           <span>{h.trust.updatedByRole}</span>
           <span className="text-slate-300">•</span>
@@ -56,6 +57,8 @@ export function OperationalCapacityCard({ h }: { h: OperationalHospital }) {
             <span className={conf.text}>Confidence {h.trust.confidence}</span>
           </span>
         </div>
+
+        <NotAPartner className="text-slate-700" />
 
         <p className="text-sm leading-snug text-slate-600">{h.summary}</p>
 

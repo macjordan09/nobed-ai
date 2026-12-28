@@ -1,8 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
+import Link from "next/link";
 import "./globals.css";
+import "./nbv.css";
 import "leaflet/dist/leaflet.css";
 import { SiteHeader } from "@/components/SiteHeader";
+import { Emergency } from "@/components/site/bits";
 import { getSession } from "@/lib/auth";
 
 // One humanist-geometric family across the site: modern and credible, and
@@ -16,48 +19,80 @@ const sans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "NoBed.ai · Hospital capacity coordination for Ghana (demo)",
+  title: "NoBed.ai · Hospital referral coordination for Ghana (demo)",
   description:
-    "An MVP demo of hospital operational-capacity coordination for Ghana — beds, ICU, oxygen, staffing and referrals — running on sample data. Built to help end No Bed Syndrome.",
+    "A working demo that shows which hospital can take a patient: beds with the oxygen, ICU, blood and staff to use them. Runs on sample data. Built to help end No Bed Syndrome in Ghana.",
 };
+
+export const viewport: Viewport = { themeColor: "#0d1110" };
+
+const FOOTER = [
+  {
+    title: "Demo",
+    links: [
+      ["/demo", "Guided demo"],
+      ["/capacity", "Full capacity list"],
+      ["/sms", "SMS simulator"],
+      ["/login", "Staff demo sign-in"],
+    ],
+  },
+  {
+    title: "Evidence and trust",
+    links: [
+      ["/about", "Evidence and story"],
+      ["/trust", "Safety, data and AI"],
+      ["/credits", "Photo credits and licences"],
+      ["https://github.com/macjordan09/nobed-ai", "Code on GitHub"],
+    ],
+  },
+] as const;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const session = getSession();
   return (
     <html lang="en" className={sans.variable}>
-      <head>
-        {/* Mark JS-enabled before paint so scroll-reveal only hides content
-            when JavaScript can reveal it again (progressive enhancement). The
-            timed failsafe reveals everything if React never hydrates (so a
-            bundle/hydration failure can't leave content stuck hidden); the
-            Reveal component cancels it once it mounts. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "document.documentElement.classList.add('js');window.__nbRevealFailsafe=setTimeout(function(){if(!document.documentElement.classList.contains('reveal-ready')){var e=document.querySelectorAll('.reveal');for(var i=0;i<e.length;i++){e[i].classList.add('is-visible');}}},2500);",
-          }}
-        />
-      </head>
       <body>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[2000] focus:rounded-xl focus:bg-white focus:px-4 focus:py-3 focus:font-bold"
+        >
+          Skip to content
+        </a>
         <SiteHeader session={session} />
-        <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">{children}</main>
-        <footer className="mt-12 border-t border-slate-200 bg-white">
-          <div className="mx-auto max-w-7xl px-4 py-6 text-sm text-slate-500 sm:px-6">
-            <p>
-              <span className="font-semibold text-slate-700">NoBed.ai</span>. Ghana&apos;s
-              hospital operational-capacity platform. MVP demo on sample data. In a real emergency, call{" "}
-              <span className="font-semibold text-ghana-red">112</span>.
-            </p>
-            <p className="mt-1 text-xs">
-              All data shown is seeded sample data, not current hospital availability. Referrals are
-              keyed to a reference code the system generates, not a patient&apos;s name.
-            </p>
-            <p className="mt-3 text-xs text-slate-400">
-              Created &amp; developed by{" "}
-              <span className="font-semibold text-slate-600">Mac-Jordan Degadjor</span> · © 2026 ·{" "}
-              <a href="/about" className="font-semibold text-slate-500 hover:text-slate-700 hover:underline">
-                About / the story →
-              </a>
+        {children}
+        <footer className="nb-foot">
+          <div className="nb-wrap py-12 lg:py-16">
+            <div className="grid gap-10 lg:grid-cols-[1.3fr_2fr]">
+              <div>
+                <p className="text-2xl font-extrabold tracking-tight text-white">
+                  NoBed<span style={{ color: "var(--logo-green)" }}>.ai</span>
+                </p>
+                <p className="mt-3 max-w-[38ch] leading-relaxed">
+                  The software is real. The data is sample.
+                </p>
+                <Emergency className="mt-4 max-w-[38ch] leading-relaxed text-white" />
+              </div>
+              <nav aria-label="Footer" className="grid gap-8 sm:grid-cols-2">
+                {FOOTER.map((g) => (
+                  <div key={g.title}>
+                    <p className="font-bold text-white">{g.title}</p>
+                    <ul className="mt-1">
+                      {g.links.map(([href, label]) => (
+                        <li key={href}>
+                          <Link href={href}>{label}</Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </nav>
+            </div>
+            <p className="mt-10 border-t border-white/15 pt-6 text-sm leading-relaxed">
+              Hospital photographs from Wikimedia Commons, CC BY 2.0 and CC BY-SA 4.0, cropped to fit:{" "}
+              <Link href="/credits" className="!inline !min-h-0 underline underline-offset-4">
+                photographers and licences
+              </Link>
+              . Created by Mac-Jordan Degadjor, © 2026.
             </p>
           </div>
         </footer>

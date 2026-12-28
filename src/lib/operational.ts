@@ -23,28 +23,29 @@ export interface StatusMeta {
 
 export const STATUS_META: Record<CapacityStatus, StatusMeta> = {
   available: {
-    label: "Available", short: "Available", glyph: "✓", hex: "#16A34A",
+    label: "Available", short: "Available", glyph: "✓", hex: "#15803D",
     text: "text-emerald-700", bg: "bg-emerald-50", border: "border-emerald-200",
     dot: "bg-emerald-500", solid: "bg-emerald-600",
   },
   limited: {
-    label: "Limited", short: "Limited", glyph: "!", hex: "#D97706",
-    text: "text-amber-700", bg: "bg-amber-50", border: "border-amber-200",
-    dot: "bg-amber-500", solid: "bg-amber-600",
+    // Burnt orange, kept away from the amber brand accent.
+    label: "Limited", short: "Limited", glyph: "!", hex: "#C2410C",
+    text: "text-orange-700", bg: "bg-orange-50", border: "border-orange-200",
+    dot: "bg-orange-700", solid: "bg-orange-700",
   },
   full: {
-    label: "Full", short: "Full", glyph: "✕", hex: "#DC2626",
+    label: "Full", short: "Full", glyph: "✕", hex: "#B91C1C",
     text: "text-red-700", bg: "bg-red-50", border: "border-red-200",
     dot: "bg-red-500", solid: "bg-red-600",
   },
   conditional: {
-    // Canonical: Yellow = Conditional (distinct from Amber = Limited).
-    label: "Conditional", short: "Conditional", glyph: "◐", hex: "#EAB308",
-    text: "text-yellow-700", bg: "bg-yellow-50", border: "border-yellow-200",
-    dot: "bg-yellow-400", solid: "bg-yellow-500",
+    // Deep blue, kept away from the sky card colour.
+    label: "Conditional", short: "Conditional", glyph: "◐", hex: "#1D4ED8",
+    text: "text-blue-700", bg: "bg-blue-50", border: "border-blue-200",
+    dot: "bg-blue-700", solid: "bg-blue-700",
   },
   offline: {
-    label: "Offline", short: "Offline", glyph: "○", hex: "#94A3B8",
+    label: "Offline", short: "Offline", glyph: "○", hex: "#475569",
     text: "text-slate-600", bg: "bg-slate-100", border: "border-slate-200",
     dot: "bg-slate-400", solid: "bg-slate-500",
   },
@@ -68,7 +69,7 @@ export const TONE_META: Record<ResourceTone, { text: string; dot: string }> = {
   good: { text: "text-emerald-700", dot: "bg-emerald-500" },
   warn: { text: "text-amber-700", dot: "bg-amber-500" },
   bad: { text: "text-red-700", dot: "bg-red-500" },
-  offline: { text: "text-slate-400", dot: "bg-slate-300" },
+  offline: { text: "text-slate-600", dot: "bg-slate-300" },
   neutral: { text: "text-slate-700", dot: "bg-slate-400" },
 };
 
@@ -85,7 +86,7 @@ export const ACCEPTANCE_META: Record<Acceptance, { label: string; text: string; 
   yes: { label: "Accepting", text: "text-emerald-700", bg: "bg-emerald-50", border: "border-emerald-200" },
   limited: { label: "Limited", text: "text-amber-700", bg: "bg-amber-50", border: "border-amber-200" },
   no: { label: "Not accepting", text: "text-red-700", bg: "bg-red-50", border: "border-red-200" },
-  unknown: { label: "Unconfirmed", text: "text-slate-500", bg: "bg-slate-100", border: "border-slate-200" },
+  unknown: { label: "Unconfirmed", text: "text-slate-600", bg: "bg-slate-100", border: "border-slate-200" },
 };
 
 // ── Trust & freshness ──────────────────────────────────────────────────────
@@ -112,7 +113,7 @@ export interface OperationalHospital {
   region: string;
   district: string;
   facilityType: string;
-  photo: string | null; // null: no photo with a verified licence
+  photo: string | null; // null when no licensed photo exists
   lat: number;
   lng: number;
   status: CapacityStatus; // overall operational status
@@ -125,15 +126,13 @@ export interface OperationalHospital {
 }
 
 // ── Helpers ────────────────────────────────────────────────────────────────
-export function formatAgo(minutes: number): string {
-  if (minutes < 1) return "just now";
-  if (minutes === 1) return "1 minute ago";
-  if (minutes < 60) return `${minutes} minutes ago`;
-  const h = Math.floor(minutes / 60);
-  if (h === 1) return "1 hour ago";
-  if (h < 24) return `${h} hours ago`;
-  const d = Math.floor(h / 24);
-  return d === 1 ? "1 day ago" : `${d} days ago`;
+/** The sample list is a snapshot of one made-up evening, frozen at this time. */
+const SCENARIO_NOW_MIN = 22 * 60;
+
+/** A scenario clock time. Never "minutes ago", which would read as a live report. */
+export function reportedAt(minutesBefore: number): string {
+  const m = SCENARIO_NOW_MIN - minutesBefore;
+  return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}, scenario time`;
 }
 
 export function getHospital(id: string): OperationalHospital | undefined {
@@ -148,7 +147,7 @@ export function statusCounts(): Record<CapacityStatus, number> {
   return base;
 }
 
-// ── Demo data: 6 hospitals, all five statuses represented ─────────────────
+// ── Demo data: 5 hospitals, all five statuses represented ─────────────────
 export const HOSPITALS: OperationalHospital[] = [
   {
     id: "korle-bu",
@@ -342,10 +341,10 @@ export const HOSPITALS: OperationalHospital[] = [
     lng: -1.2904,
     status: "offline",
     summary:
-      "No live update received in over 3 hours. Status is unverified, so call the facility directly before routing any referral.",
+      "No report for over 3 hours in this scenario. Status is unverified, so call the facility directly before routing any referral.",
     resources: [
-      { label: "Available beds", value: "No live data", tone: "offline" },
-      { label: "ICU capacity", value: "No live data", tone: "offline" },
+      { label: "Available beds", value: "No report", tone: "offline" },
+      { label: "ICU capacity", value: "No report", tone: "offline" },
       { label: "Emergency physicians", value: "Unknown", tone: "offline" },
       { label: "Nurses on duty", value: "Unknown", tone: "offline" },
       { label: "Oxygen supply", value: "Unknown", tone: "offline" },
@@ -363,7 +362,7 @@ export const HOSPITALS: OperationalHospital[] = [
       { label: "ICU cases", acceptance: "unknown" },
     ],
     constraints: [
-      "No live update in over 3 hours",
+      "No report for over 3 hours",
       "Automated feed offline, awaiting manual confirmation",
     ],
     referralGuidance:

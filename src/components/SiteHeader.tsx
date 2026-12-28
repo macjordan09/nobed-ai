@@ -1,96 +1,91 @@
 import Link from "next/link";
 import { ROLE_LABELS, type Role } from "@/lib/rbac";
 import type { Session } from "@/lib/auth";
-
-const PUBLIC_LINKS = [
-  { href: "/#how-it-works", label: "How it works" },
-  { href: "/capacity", label: "Capacity" },
-  { href: "/sms", label: "SMS demo" },
-  { href: "/#partners", label: "Pilot" },
-  { href: "/about", label: "About" },
-];
+import { MobileMenu } from "@/components/site/MobileMenu";
+import { NavLinks } from "@/components/site/NavLinks";
 
 function portalLink(session: Session | null) {
   if (!session) return null;
   switch (session.role) {
     case "HOSPITAL_STAFF":
     case "HOSPITAL_ADMIN":
-      return { href: "/dashboard", label: "Hospital Portal" };
+      return { href: "/dashboard", label: "Hospital portal" };
     case "AMBULANCE_DISPATCHER":
-      return { href: "/ambulance", label: "Ambulance Portal" };
+      return { href: "/ambulance", label: "Ambulance portal" };
     case "REGIONAL_ADMIN":
     case "NATIONAL_ADMIN":
     case "SUPER_ADMIN":
     case "AUDITOR":
-      return { href: "/admin", label: "Admin Portal" };
+      return { href: "/admin", label: "Admin portal" };
     default:
       return null;
   }
 }
 
+function SignOut({ className }: { className?: string }) {
+  return (
+    <form action="/api/auth/logout" method="post">
+      <button type="submit" className={className}>
+        Sign out
+      </button>
+    </form>
+  );
+}
+
 export function SiteHeader({ session }: { session: Session | null }) {
   const portal = portalLink(session);
   return (
-    <header className="sticky top-0 z-[1000] border-b border-slate-200/80 bg-white/80 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
-        <Link href="/" className="flex items-center gap-2">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/nobed-mark.svg" alt="" className="h-8 w-8" />
-          <span className="text-lg font-extrabold tracking-tight text-brand-ink">
-            NoBed<span className="text-brand-green">.ai</span>
-          </span>
-        </Link>
-
-        <nav className="hidden items-center gap-0.5 lg:flex">
-          {PUBLIC_LINKS.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              className="rounded-md px-3 py-1.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-brand-ink"
-            >
-              {l.label}
-            </Link>
-          ))}
-          {portal && (
-            <Link
-              href={portal.href}
-              className="rounded-md px-3 py-1.5 text-sm font-semibold text-brand-green hover:bg-brand-green/10"
-            >
-              {portal.label}
-            </Link>
-          )}
-        </nav>
-
-        <div className="flex items-center gap-2 sm:gap-3">
-          <Link
-            href="/#partners"
-            className="hidden rounded-lg bg-brand-green px-4 py-2 text-sm font-bold text-white shadow-sm shadow-brand-green/20 transition hover:bg-green-800 active:translate-y-px sm:inline-flex"
-          >
-            Join the pilot
+    <header className="nb-head">
+      <div className="nb-wrap">
+        <div className="nb-head__bar">
+          <Link href="/" className="flex min-h-[44px] items-center gap-2" aria-label="NoBed.ai home">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/nobed-mark-dark.svg" alt="" width={34} height={34} />
+            <span className="text-lg font-extrabold tracking-tight">
+              NoBed<span style={{ color: "var(--logo-green)" }}>.ai</span>
+            </span>
           </Link>
-          {session ? (
-            <>
-              <div className="hidden text-right lg:block">
-                <div className="text-sm font-medium leading-tight">{session.name}</div>
-                <div className="text-xs text-slate-500">{ROLE_LABELS[session.role as Role]}</div>
-              </div>
-              <form action="/api/auth/logout" method="post">
-                <button
-                  type="submit"
-                  className="rounded-md border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100"
-                >
-                  Sign out
-                </button>
-              </form>
-            </>
-          ) : (
-            <Link
-              href="/login"
-              className="rounded-md border border-slate-300 px-4 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-100"
-            >
-              Sign in
-            </Link>
-          )}
+
+          <nav className="nb-head__links" aria-label="Main">
+            <NavLinks />
+            {portal && <Link href={portal.href}>{portal.label}</Link>}
+          </nav>
+
+          <div className="flex items-center gap-1.5">
+            <a href="tel:112" className="nb-112" aria-label="Emergency: call 112">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />
+              </svg>
+              Call 112
+            </a>
+            <div className="hidden items-center gap-1.5 lg:flex">
+              {session ? (
+                <>
+                  <span className="max-w-[180px] px-2 text-right text-[13px] leading-tight">
+                    <b className="block">{session.name}</b>
+                    {ROLE_LABELS[session.role as Role]}
+                  </span>
+                  <SignOut className="min-h-[44px] rounded-full px-4 text-[15px] font-semibold hover:bg-white/10" />
+                </>
+              ) : (
+                <>
+                  <Link href="/login" className="inline-flex min-h-[44px] items-center rounded-full px-4 text-[15px] font-semibold hover:bg-white/10">
+                    Sign in
+                  </Link>
+                  <Link href="/demo" className="nb-btn !min-h-[44px] !px-5 !text-[15px]">
+                    See the demo
+                  </Link>
+                </>
+              )}
+            </div>
+            <MobileMenu>
+              <nav className="nb-head__panel" aria-label="Main">
+                <NavLinks />
+                {portal && <Link href={portal.href}>{portal.label}</Link>}
+                {session ? <SignOut /> : <Link href="/login">Sign in to the staff demo</Link>}
+              </nav>
+            </MobileMenu>
+          </div>
         </div>
       </div>
     </header>

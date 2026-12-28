@@ -61,8 +61,7 @@ case, and the attribution is present.
 Policy compliance is not the same as a reliable, scalable basemap:
 
 - There is no SLA, so the public server can be slow or unavailable, which is why
-  `LiveCapacityMap` shows a readable fallback when tiles fail and capacity is also
-  available as cards and on `/capacity` (never map-only).
+  capacity is also available as cards on `/capacity` (never map-only).
 - If traffic grows into "heavy use", the public OSM server is no longer an
   appropriate source and should be replaced, in order of preference:
   1. **Self-hosted tiles** (planetiler/OpenMapTiles + a tile server) — full control.
